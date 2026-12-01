@@ -17,6 +17,7 @@ Operational rules:
 - Keep item IDs unique across the complete tree and category/person IDs unique within their respective lists. Include `id`, `name` and `color` for each category and person.
 - Ensure every `blockTypeId`, `personIds` and `lanePersons` reference points to an actually declared record.
 - Use `group` only for sequential nested phases and `breakout` only for parallel work.
+- Name breakout rooms with the optional `laneNames` object (`{"0": "Team A"}`) when the rooms have a clear purpose; omit it otherwise.
 - Only containers have a `children` array: groups contain blocks or breakouts; breakouts contain blocks. Blocks omit `children` entirely.
 - Preserve IDs and untouched fields when revising a decoded session.
 - Return the generated `structuredContent.link` verbatim; never reconstruct or edit it.

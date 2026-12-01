@@ -21,8 +21,8 @@ Do not activate this workflow for calendar scheduling, ordinary meeting-note sum
 4. Design a coherent timed agenda. Prefer a practical rhythm of input, activity, discussion, reflection, breaks, and transitions as appropriate to the user's goal.
 5. Build a complete Sessionplan JSON object that matches the live `create_session_link` input schema. Follow [references/sessionplan-json.md](references/sessionplan-json.md) and the shared reference at `https://sessionplan.de/import-schema.md`; the live create input schema remains authoritative.
 6. Call `create_session_link` exactly once with the completed session.
-7. Return the URL produced by the tool as the Sessionplan link. Never invent, reconstruct, or manually modify a Sessionplan URL.
-8. Briefly summarize the resulting agenda and mention any important assumption you made.
+7. Briefly summarize the resulting agenda and mention any important assumption you made.
+8. Present the link as described in [Present the link](#present-the-link).
 
 ### Read or summarize an existing Sessionplan
 
@@ -36,7 +36,16 @@ Do not activate this workflow for calendar scheduling, ordinary meeting-note sum
 2. Preserve the existing structure, IDs, people, block types, and untouched fields where practical.
 3. Apply only the requested changes plus any minimal consistency fixes required by the `create_session_link` input schema. The decoder response schema describes existing data; it is not the format for generating the updated session.
 4. Call `create_session_link` with the complete updated session.
-5. Return the new link from the tool. Never claim that the old link was modified in place.
+5. Present the new link from the tool as described in [Present the link](#present-the-link). Never claim that the old link was modified in place.
+
+## Present the link
+
+The link contains the whole plan, so it is long and takes a while to write out. One changed or missing character makes it unusable.
+
+- Copy `structuredContent.link` character for character, including `https://`. Never invent, reconstruct, shorten, or modify a Sessionplan URL.
+- Put the link at the very end of the response, after the agenda summary.
+- Directly before it, tell the user in one short sentence, in their language, that the link becomes clickable once the response is complete.
+- Format it as a Markdown link with a short label, for example `[Open in Sessionplan](LINK)` or `[In Sessionplan öffnen](LINK)`, where LINK is the exact tool value.
 
 ## Planning rules
 
