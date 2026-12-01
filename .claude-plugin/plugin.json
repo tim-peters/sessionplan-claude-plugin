@@ -2,13 +2,14 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "sessionplan",
   "displayName": "Sessionplan",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Create and revise timed agendas for workshops, trainings, meetings, and events.",
   "license": "AGPL-3.0-or-later",
   "author": {
     "name": "Tim J. Peters"
   },
   "homepage": "https://sessionplan.de/",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://sessionplan.de/en/privacy",
   "repository": "https://github.com/tim-peters/sessionplan-claude-plugin"
 }
